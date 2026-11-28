@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bin Chai (柴斌) | Academic Homepage</title>
+  <style>
+    :root {
+      --primary-color: #1b365d;
+      --accent-color: #2b6cb0;
+      --text-main: #2d3748;
+      --text-muted: #4a5568;
+      --bg-page: #f7fafc;
+      --bg-card: #ffffff;
+      --border-color: #e2e8f0;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      line-height: 1.68;
+      color: var(--text-main);
+      background-color: var(--bg-page);
+      padding: 2rem 1rem;
+    }
+
+    .container {
+      max-width: 920px;
+      margin: 0 auto;
+      background: var(--bg-card);
+      padding: 2.8rem 3.2rem;
+      border-radius: 10px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+      border: 1px solid var(--border-color);
+    }
+
+    /* Header / Profile Section */
+    .profile-header {
+      display: flex;
+      align-items: center;
+      gap: 2.2rem;
+      padding-bottom: 2rem;
+      border-bottom: 2px solid var(--border-color);
+    }
+
+    .profile-photo {
+      width: 145px;
+      height: 190px;
+      object-fit: cover;
+      border-radius: 8px;
+      border: 1px solid #cbd5e0;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+      flex-shrink: 0;
+    }
+
+    .profile-info h1 {
+      font-size: 2rem;
+      color: var(--primary-color);
+      font-weight: 700;
+      margin-bottom: 0.25rem;
+      letter-spacing: -0.01em;
+    }
+
+    .profile-info h1 span {
+      font-size: 1.35rem;
+      font-weight: 500;
+      color: var(--text-muted);
+      margin-left: 0.5rem;
+    }
+
+    .profile-title {
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: var(--accent-color);
+      margin-bottom: 0.4rem;
+    }
+
+    .profile-affil {
+      font-size: 0.98rem;
+      color: var(--text-muted);
+      margin-bottom: 0.9rem;
+    }
+
+    .profile-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+
+    .profile-links a {
+      display: inline-block;
+      font-size: 0.88rem;
+      color: var(--primary-color);
+      background: #edf2f7;
+      padding: 0.3rem 0.75rem;
+      border-radius: 5px;
+      text-decoration: none;
+      font-weight: 500;
+      transition: all 0.2s ease;
+    }
+
+    .profile-links a:hover {
+      background: var(--primary-color);
+      color: #ffffff;
+    }
+
+    /* Navigation Bar */
+    .nav-bar {
+      display: flex;
+      gap: 1.5rem;
+      padding: 0.9rem 0;
+      border-bottom: 1px solid var(--border-color);
+      margin-bottom: 1.8rem;
+      font-size: 0.95rem;
+      font-weight: 600;
+    }
+
+    .nav-bar a {
+      color: var(--text-muted);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    .nav-bar a:hover {
+      color: var(--accent-color);
+    }
+
+    /* Content Sections */
+    section {
+      margin-bottom: 2.2rem;
+    }
+
+    section:last-of-type {
+      margin-bottom: 0.5rem;
+    }
+
+    h2 {
+      font-size: 1.35rem;
+      color: var(--primary-color);
+      border-left: 4px solid var(--accent-color);
+      padding-left: 0.75rem;
+      margin-bottom: 1rem;
+      font-weight: 700;
+    }
+
+    h3 {
+      font-size: 1.05rem;
+      color: var(--text-main);
+      margin: 1.2rem 0 0.7rem 0;
+      font-weight: 600;
+    }
+
+    p {
+      margin-bottom: 0.85rem;
+      text-align: justify;
+    }
+
+    /* Lists */
+    ul.styled-list {
+      padding-left: 1.35rem;
+    }
+
+    ul.styled-list li {
+      margin-bottom: 0.55rem;
+    }
+
+    /* Education Timeline */
+    .edu-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      margin-bottom: 0.5rem;
+    }
+
+    .edu-degree {
+      font-weight: 600;
+      color: var(--text-main);
+    }
+
+    .edu-date {
+      font-size: 0.92rem;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .edu-school {
+      color: var(--text-muted);
+      font-size: 0.96rem;
+    }
+
+    /* Publications */
+    .pub-note {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      margin-bottom: 0.8rem;
+      font-style: italic;
+    }
+
+    ol.pub-list {
+      padding-left: 1.5rem;
+    }
+
+    ol.pub-list li {
+      margin-bottom: 0.85rem;
+      font-size: 0.95rem;
+      line-height: 1.6;
+    }
+
+    .author-me {
+      font-weight: 700;
+      color: #1a202c;
+      text-decoration: underline;
+      text-decoration-color: #cbd5e0;
+      text-underline-offset: 3px;
+    }
+
+    .journal-name {
+      font-style: italic;
+      color: #2d3748;
+    }
+
+    .doi-link {
+      color: var(--accent-color);
+      text-decoration: none;
+      word-break: break-all;
+      font-size: 0.9rem;
+    }
+
+    .doi-link:hover {
+      text-decoration: underline;
+    }
+
+    .badge {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 0.1rem 0.45rem;
+      border-radius: 4px;
+      background-color: #ebf8ff;
+      color: #2b6cb0;
+      margin-left: 0.35rem;
+      vertical-align: middle;
+    }
+
+    footer {
+      margin-top: 2.5rem;
+      padding-top: 1.2rem;
+      border-top: 1px solid var(--border-color);
+      text-align: center;
+      font-size: 0.85rem;
+      color: #718096;
+    }
+
+    /* Responsive Design */
+    @media (max-width: 680px) {
+      .container {
+        padding: 1.6rem 1.3rem;
+      }
+      .profile-header {
+        flex-direction: column;
+        text-align: center;
+        gap: 1.2rem;
+      }
+      .profile-links {
+        justify-content: center;
+      }
+      .nav-bar {
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 1rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <!-- Header -->
+    <header class="profile-header">
+      <img src="avatar.jpg" alt="Bin Chai" class="profile-photo">
+      <div class="profile-info">
+        <h1>Bin Chai <span>(柴 斌)</span></h1>
+        <div class="profile-title">Lecturer, Ph.D. in Control Science and Engineering</div>
+        <div class="profile-affil">
+          School of Mechanical and Electrical Engineering<br>
+          Kunming University, Kunming, Yunnan, China
+        </div>
+        <div class="profile-links">
+          <a href="#publications">Publications</a>
+          <a href="#patents">Patents</a>
+          <a href="https://github.com/keegbin" target="_blank" rel="noopener">GitHub</a>
+          <!-- 如有个人邮箱、Google Scholar 或 ORCID，可取消下方注释并替换链接 -->
+          <!-- <a href="mailto:your_email@kmu.edu.cn">Email</a> -->
+          <!-- <a href="https://scholar.google.com/citations?user=YOUR_ID" target="_blank">Google Scholar</a> -->
+        </div>
+      </div>
+    </header>
+
+    <!-- Quick Navigation -->
+    <nav class="nav-bar">
+      <a href="#biography">Biography</a>
+      <a href="#research">Research Interests</a>
+      <a href="#education">Education</a>
+      <a href="#publications">Publications</a>
+      <a href="#patents">Patents</a>
+    </nav>
+
+    <!-- Biography -->
+    <section id="biography">
+      <h2>Biography</h2>
+      <p>
+        Dr. <strong>Bin Chai</strong> is currently a Lecturer in the School of Mechanical and Electrical Engineering at <strong>Kunming University</strong>. He received his Ph.D. degree in Navigation, Guidance and Control (Control Science and Engineering) from the School of Astronautics, <strong>Northwestern Polytechnical University (NPU)</strong>, Xi'an, China, in March 2025.
+      </p>
+      <p>
+        His primary research focuses on multi-agent control and computational optimization techniques, with applications to wheeled mobile robots, autonomous systems, and time-varying nonlinear dynamic modeling.
+      </p>
+    </section>
+
+    <!-- Research Interests -->
+    <section id="research">
+      <h2>Research Interests</h2>
+      <ul class="styled-list">
+        <li><strong>Complex Time-Series Modeling &amp; Forecasting:</strong> Deep learning architectures and Bayesian hyperparameter optimization for dynamic temporal feature extraction and load/trajectory prediction.</li>
+        <li><strong>Neural-Network-Integrated Distributed Intelligent Control:</strong> Zeroing neural networks (ZNN), prescribed/fixed-time convergence control, and disturbance-rejection control for time-varying optimization and robotic systems.</li>
+        <li><strong>Trajectory Planning &amp; Autonomous Decision-Making:</strong> Multi-objective path planning, obstacle avoidance strategies, and autonomous decision-making in unstructured environments.</li>
+      </ul>
+    </section>
+
+    <!-- Education -->
+    <section id="education">
+      <h2>Education</h2>
+      <div class="edu-item">
+        <span class="edu-degree">Ph.D. in Navigation, Guidance and Control (Control Science and Engineering)</span>
+        <span class="edu-date">Mar. 2019 – Mar. 2025</span>
+      </div>
+      <div class="edu-school">
+        School of Astronautics, Northwestern Polytechnical University (NPU), Xi'an, Shaanxi, China
+      </div>
+    </section>
+
+    <!-- Publications -->
+    <section id="publications">
+      <h2>Publications</h2>
+      <p class="pub-note">* Indicates corresponding author.</p>
+
+      <h3>First-Author &amp; Corresponding-Author Journal Articles</h3>
+      <ol class="pub-list">
+        <li>
+          Zhao, N., Dai, N., <span class="author-me">Chai, B.</span>*, &amp; Yu, M. (2026). A fast-convergent zeroing neural network for solving time-varying full-rank Moore–Penrose inverse. <span class="journal-name">Engineering Computations</span>. 
+          <a class="doi-link" href="https://doi.org/10.1108/EC-09-2025-1036" target="_blank" rel="noopener">https://doi.org/10.1108/EC-09-2025-1036</a>
+        </li>
+        <li>
+          <span class="author-me">Chai, B.</span>, Qian, K., Shen, S.*, Tan, X., &amp; Hu, Y. (2026). Enhancing long short-term memory for electric load forecasting with multi-batch Bayesian optimization. <span class="journal-name">Electric Power Systems Research</span>, 252, 112436. 
+          <a class="doi-link" href="https://doi.org/10.1016/j.epsr.2025.112436" target="_blank" rel="noopener">https://doi.org/10.1016/j.epsr.2025.112436</a>
+        </li>
+        <li>
+          <span class="author-me">Chai, B.</span>, Qian, K., Tan, X.*, Shen, S., &amp; Hu, Y. (2025). A fixed-time convergent robust zeroing neural network for time-varying linear matrix equation with application. <span class="journal-name">Applied Mathematical Modelling</span>, 116626. 
+          <a class="doi-link" href="https://doi.org/10.1016/j.apm.2025.116626" target="_blank" rel="noopener">https://doi.org/10.1016/j.apm.2025.116626</a>
+        </li>
+        <li>
+          <span class="author-me">Chai, B.</span>, Zhang, K., Tan, M.*, Ren, W., &amp; Wang, J. (2025). A novel zeroing neural network model for the time-varying quadratic optimization problem. <span class="journal-name">Engineering Optimization</span>, 1–21. 
+          <a class="doi-link" href="https://doi.org/10.1080/0305215X.2025.2487235" target="_blank" rel="noopener">https://doi.org/10.1080/0305215X.2025.2487235</a>
+        </li>
+        <li>
+          <span class="author-me">Chai, B.</span>, Zhang, K., &amp; Tan, M.* (2024). Optimized trajectory tracking control with disturbance resistance for wheeled mobile robot. <span class="journal-name">Transactions of the Institute of Measurement and Control</span>, 01423312241283522. 
+          <a class="doi-link" href="https://doi.org/10.1177/01423312241283522" target="_blank" rel="noopener">https://doi.org/10.1177/01423312241283522</a>
+        </li>
+        <li>
+          Zhang, K., <span class="author-me">Chai, B.</span>*, Tan, M., Zhang, Y., &amp; Wang, J. (2024). Enhanced ant colony algorithm with obstacle avoidance strategy for multi-objective path planning of mobile robots. <span class="journal-name">Engineering Optimization</span>, 56(10), 1540–1560. 
+          <a class="doi-link" href="https://doi.org/10.1080/0305215X.2023.2269844" target="_blank" rel="noopener">https://doi.org/10.1080/0305215X.2023.2269844</a>
+        </li>
+        <li>
+          <span class="author-me">Chai, B.</span>, Zhang, K., Tan, M.*, &amp; Wang, J. (2024). An optimal robust trajectory tracking control strategy for the wheeled mobile robot. <span class="journal-name">International Journal of Control, Automation and Systems</span>, 22, 1050–1065. 
+          <a class="doi-link" href="https://doi.org/10.1007/s12555-022-0902-1" target="_blank" rel="noopener">https://doi.org/10.1007/s12555-022-0902-1</a>
+        </li>
+        <li>
+          Zhang, K., <span class="author-me">Chai, B.</span>*, &amp; Tan, M. (2024). Optimal enhanced backstepping method for trajectory tracking control of the wheeled mobile robot. <span class="journal-name">Optimal Control Applications and Methods</span>, 45(6), 2762–2790. 
+          <a class="doi-link" href="https://doi.org/10.1002/oca.3185" target="_blank" rel="noopener">https://doi.org/10.1002/oca.3185</a>
+        </li>
+        <li>
+          <span class="author-me">Chai, B.</span>, Zhang, K., Tan, M.*, &amp; Wang, J. (2023). Prescribed time convergence and robust zeroing neural network for solving time-varying linear matrix equation. <span class="journal-name">International Journal of Computer Mathematics</span>, 100(5), 1094–1109. 
+          <a class="doi-link" href="https://doi.org/10.1080/00207160.2023.2170178" target="_blank" rel="noopener">https://doi.org/10.1080/00207160.2023.2170178</a>
+        </li>
+      </ol>
+
+      <h3>Co-Authored Journal &amp; Conference Papers</h3>
+      <ol class="pub-list" start="10">
+        <li>
+          He, W., <span class="author-me">Chai, B.</span>, Liu, H.*, &amp; Liu, H. (2025). A hybrid optimization algorithm for parameter identification in proton exchange membrane fuel cell. <span class="journal-name">Engineering Computations</span>. 
+          <a class="doi-link" href="https://doi.org/10.1108/EC-03-2025-0219" target="_blank" rel="noopener">https://doi.org/10.1108/EC-03-2025-0219</a>
+        </li>
+        <li>
+          He, W., <span class="author-me">Chai, B.</span>, Liu, H.*, &amp; Liu, L. (2025). A novel attitude tracking control method for rigid spacecraft. In <span class="journal-name">Proceedings of the Aerospace Frontiers Conference</span> (pp. 20–27). <span class="badge">EI Conference</span>
+        </li>
+        <li>
+          Tan, M., Shen, H., Xi, K.*, &amp; <span class="author-me">Chai, B.</span> (2023). Trajectory prediction of flying vehicles based on deep learning methods. <span class="journal-name">Applied Intelligence</span>, 53, 13621–13642. 
+          <a class="doi-link" href="https://doi.org/10.1007/s10489-022-04098-8" target="_blank" rel="noopener">https://doi.org/10.1007/s10489-022-04098-8</a>
+        </li>
+        <li>
+          Tan, M., Ma, B.*, Shen, H., &amp; <span class="author-me">Chai, B.</span> (2023). Optimal deflection strategy of potential hazard asteroids by impacting small asteroids. <span class="journal-name">Advances in Space Research</span>, 71(10), 4239–4255. 
+          <a class="doi-link" href="https://doi.org/10.1016/j.asr.2022.12.031" target="_blank" rel="noopener">https://doi.org/10.1016/j.asr.2022.12.031</a>
+        </li>
+        <li>
+          Tan, M., He, H., Ai, W., &amp; <span class="author-me">Chai, B.</span> (2025). Missile guidance and penetration strategy based on hierarchical hybrid reinforcement learning. <span class="journal-name">Journal of Astronautics (宇航学报)</span>, 46(1), 117–128. <span class="badge">EI / in Chinese</span>
+        </li>
+      </ol>
+    </section>
+
+    <!-- Patents -->
+    <section id="patents">
+      <h2>Authorized Patents</h2>
+      <ul class="styled-list">
+        <li>
+          Tan, M., <span class="author-me">Chai, B.</span>, Zhang, K., Wang, J., &amp; Su, Y. (2024). <em>Trajectory tracking method for mobile robots based on neural network and adaptive control</em>. Chinese Invention Patent No. <strong>CN202111121940.2</strong> (Authorized May 2024, 2nd Inventor, Northwestern Polytechnical University).
+        </li>
+      </ul>
+    </section>
+
+    <footer>
+      &copy; 2026 Bin Chai. Last updated: November 2026. Hosted on GitHub Pages.
+    </footer>
+  </div>
+
+</body>
+</html>
